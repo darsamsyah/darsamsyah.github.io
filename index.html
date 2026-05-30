@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darsamsyah – Jasa Pembuatan Website Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300;1,600&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#FAFAF8;--white:#FFFFFF;--ink:#141414;--ink2:#3D3D3D;--blue:#1A3A6B;--blue2:#2451A0;--orange:#F26522;--orange2:#FF8144;--soft:#F0F4FF;--border:#E8E8E4;--muted:#888880}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:10px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(250,250,248,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1rem 5%;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.4rem;color:var(--blue);letter-spacing:-0.5px}
+.nav-logo span{color:var(--orange)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--ink2);font-size:.88rem;font-weight:500;transition:color .25s}
+.nav-links a:hover{color:var(--blue)}
+.nav-wa{background:var(--orange);color:white!important;padding:.55rem 1.4rem;border-radius:6px;font-weight:600!important;font-size:.85rem!important;transition:all .3s!important}
+.nav-wa:hover{background:var(--orange2)!important;transform:translateY(-2px)}
+.lang-toggle{display:flex;background:var(--soft);border-radius:100px;padding:3px;gap:2px;border:1px solid var(--border)}
+.lang-btn{padding:.3rem .8rem;border-radius:100px;border:none;cursor:pointer;font-size:.78rem;font-weight:600;background:transparent;color:var(--muted);transition:all .25s;font-family:'Figtree',sans-serif}
+.lang-btn.active{background:var(--blue);color:white}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;padding:8rem 5% 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-15%;top:10%;width:600px;height:600px;background:radial-gradient(circle,rgba(26,58,107,0.06) 0%,transparent 70%);border-radius:50%}
+.hero-left{animation:fadeLeft .9s ease both}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+.hero-chip{display:inline-flex;align-items:center;gap:.6rem;background:var(--soft);border:1px solid rgba(26,58,107,0.15);padding:.45rem 1rem;border-radius:100px;font-size:.78rem;font-weight:600;color:var(--blue);margin-bottom:1.8rem}
+.chip-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero h1{font-family:'Fraunces',serif;font-size:3.6rem;font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--ink);margin-bottom:1.5rem}
+.hero h1 .stroke{-webkit-text-stroke:2px var(--blue);color:transparent}
+.hero h1 .orange{color:var(--orange)}
+.hero-sub{font-size:1.05rem;color:var(--ink2);line-height:1.8;max-width:460px;margin-bottom:2.5rem;font-weight:300}
+.hero-sub strong{color:var(--blue);font-weight:600}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-main{display:inline-flex;align-items:center;gap:.6rem;background:var(--blue);color:white;padding:.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:all .3s}
+.btn-main:hover{background:var(--blue2);transform:translateY(-3px);box-shadow:0 12px 32px rgba(26,58,107,0.25)}
+.btn-sec{display:inline-flex;align-items:center;gap:.6rem;border:1.5px solid var(--border);color:var(--ink2);padding:.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:.9rem;transition:all .3s;background:white}
+.btn-sec:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-3px)}
+.hero-trust{display:flex;align-items:center;gap:1rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border)}
+.trust-avatars{display:flex}
+.trust-avatars span{width:34px;height:34px;border-radius:50%;border:2px solid white;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.9rem;margin-left:-8px}
+.trust-avatars span:first-child{margin-left:0}
+.trust-text{font-size:.82rem;color:var(--muted)}
+.trust-text strong{color:var(--ink);display:block;font-size:.9rem}
+.hero-right{animation:fadeRight .9s .2s ease both}
+@keyframes fadeRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.hero-card{background:white;border-radius:20px;padding:2.5rem;box-shadow:0 30px 80px rgba(26,58,107,0.12);position:relative}
+.hero-card::before{content:'';position:absolute;top:-20px;right:-20px;width:150px;height:150px;background:var(--orange);opacity:.08;border-radius:50%}
+.card-top{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+.card-avatar{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:flex;align-items:center;justify-content:center;font-size:2rem}
+.card-name{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--ink)}
+.card-role{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+.card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.stat{text-align:center;padding:1rem;background:var(--soft);border-radius:10px}
+.stat-num{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;color:var(--blue);display:block}
+.stat-lbl{font-size:.72rem;color:var(--muted);margin-top:.2rem}
+.card-services{list-style:none}
+.card-services li{display:flex;align-items:center;gap:.8rem;padding:.65rem 0;border-bottom:1px solid var(--border);font-size:.88rem;color:var(--ink2)}
+.card-services li:last-child{border:none}
+.svc-icon{width:30px;height:30px;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.card-wa{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:1.5rem;background:var(--orange);color:white;padding:.9rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:.9rem;transition:all .3s}
+.card-wa:hover{background:var(--orange2);transform:scale(1.02)}
+
+/* SECTIONS */
+.section{padding:6rem 5%}
+.section-inner{max-width:1100px;margin:0 auto}
+.tag{display:inline-block;background:var(--soft);color:var(--blue);padding:.3rem .9rem;border-radius:100px;font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.2rem}
+.section h2{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:900;color:var(--ink);line-height:1.1;letter-spacing:-1.5px;margin-bottom:1rem}
+.section h2 em{color:var(--orange);font-style:italic}
+.section-sub{font-size:1rem;color:var(--muted);max-width:500px;line-height:1.8;margin-bottom:3.5rem}
+
+/* SERVICES */
+.services-bg{background:white}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc-card{border:1.5px solid var(--border);border-radius:16px;padding:2rem;transition:all .4s;cursor:pointer;position:relative;overflow:hidden;background:var(--bg)}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.svc-card:hover{border-color:var(--blue);transform:translateY(-6px);box-shadow:0 20px 50px rgba(26,58,107,0.1)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-emoji{font-size:2.2rem;margin-bottom:1rem}
+.svc-card h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.5rem}
+.svc-card p{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+.svc-price{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:900;color:var(--orange)}
+.svc-price span{font-size:.8rem;font-family:'Figtree',sans-serif;font-weight:400;color:var(--muted)}
+
+/* PROCESS */
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:30px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--blue),var(--orange));z-index:0}
+.step{text-align:center;position:relative;z-index:1}
+.step-num{width:60px;height:60px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;margin:0 auto 1.2rem;border:3px solid var(--bg);box-shadow:0 0 0 3px var(--blue)}
+.step:nth-child(2) .step-num,.step:nth-child(4) .step-num{background:var(--orange);box-shadow:0 0 0 3px var(--orange)}
+.step h4{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.step p{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* PORTFOLIO - NEW STARTER SECTION */
+.portfolio-bg{background:var(--blue)}
+.portfolio-bg .tag{background:rgba(255,255,255,0.1);color:white}
+.portfolio-bg h2{color:white}
+.portfolio-bg h2 em{color:var(--orange2)}
+.portfolio-bg .section-sub{color:rgba(255,255,255,0.6)}
+.new-banner{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px;padding:3rem;text-align:center;margin-bottom:2.5rem;
+}
+.new-banner .emoji{font-size:4rem;margin-bottom:1rem}
+.new-banner h3{font-family:'Fraunces',serif;font-size:1.8rem;color:white;margin-bottom:.8rem}
+.new-banner p{color:rgba(255,255,255,0.6);font-size:.95rem;line-height:1.8;max-width:500px;margin:0 auto 1.5rem}
+.new-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--orange);color:white;padding:.5rem 1.2rem;border-radius:100px;font-size:.82rem;font-weight:700}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.offer-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.8rem;transition:all .4s;cursor:pointer}
+.offer-card:hover{background:rgba(255,255,255,0.12);border-color:var(--orange2);transform:translateY(-6px)}
+.offer-icon{font-size:2.2rem;margin-bottom:1rem}
+.offer-card h4{font-family:'Fraunces',serif;font-size:1.1rem;color:white;margin-bottom:.5rem}
+.offer-card p{font-size:.83rem;color:rgba(255,255,255,0.55);line-height:1.7}
+.offer-tag{display:inline-block;margin-top:.8rem;background:rgba(242,101,34,0.2);color:var(--orange2);padding:.25rem .7rem;border-radius:100px;font-size:.72rem;font-weight:700}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.testi-card{background:white;border-radius:16px;padding:1.8rem;border:1px solid var(--border);transition:all .3s}
+.testi-card:hover{box-shadow:0 20px 50px rgba(26,58,107,0.1);border-color:var(--blue);transform:translateY(-4px)}
+.testi-stars{color:var(--orange);margin-bottom:1rem;font-size:1rem;letter-spacing:2px}
+.testi-text{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:1rem;color:var(--ink2);line-height:1.75;margin-bottom:1.2rem}
+.testi-author{display:flex;align-items:center;gap:.8rem}
+.testi-ava{width:40px;height:40px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.testi-name{font-weight:700;font-size:.88rem;color:var(--ink)}
+.testi-loc{font-size:.78rem;color:var(--muted)}
+
+/* CTA */
+.cta-wrap{background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 100%);border-radius:24px;padding:4rem;text-align:center;position:relative;overflow:hidden;max-width:900px;margin:0 auto}
+.cta-wrap::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:rgba(242,101,34,0.15);border-radius:50%}
+.cta-wrap h2{font-family:'Fraunces',serif;font-size:2.5rem;font-weight:900;color:white;margin-bottom:1rem;letter-spacing:-1px}
+.cta-wrap p{color:rgba(255,255,255,0.7);margin-bottom:2.5rem;font-size:1rem;line-height:1.8}
+.cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.btn-wa{display:inline-flex;align-items:center;gap:.7rem;background:var(--orange);color:white;padding:1rem 2.4rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:.95rem;transition:all .3s}
+.btn-wa:hover{background:var(--orange2);transform:scale(1.04);box-shadow:0 12px 32px rgba(242,101,34,0.4)}
+.btn-wa-ghost{display:inline-flex;align-items:center;gap:.7rem;border:2px solid rgba(255,255,255,0.3);color:white;padding:1rem 2.4rem;border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem;transition:all .3s}
+.btn-wa-ghost:hover{border-color:white;background:rgba(255,255,255,0.1)}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:3rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.foot-logo{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:900;color:white}
+.foot-logo span{color:var(--orange)}
+.foot-copy{font-size:.82rem}
+.foot-links{display:flex;gap:1.5rem}
+.foot-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:.82rem;transition:color .3s}
+.foot-links a:hover{color:var(--orange)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  nav{padding:1rem 4%}.nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:7rem 5% 4rem;gap:3rem}
+  .hero h1{font-size:2.6rem}
+  .services-grid,.process-steps,.offer-grid,.testi-grid{grid-template-columns:1fr}
+  .process-steps::before{display:none}
+  .cta-wrap{padding:2.5rem 1.5rem}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dars<span>.</span>web</div>
+  <ul class="nav-links">
+    <li><a href="#layanan" data-id="Layanan" data-en="Services">Layanan</a></li>
+    <li><a href="#proses" data-id="Cara Kerja" data-en="How It Works">Cara Kerja</a></li>
+    <li><a href="#portfolio" data-id="Portfolio" data-en="Portfolio">Portfolio</a></li>
+    <li>
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+        <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+      </div>
+    </li>
+    <li><a href="https://wa.me/6282221872862?text=Halo%20Darsamsyah" class="nav-wa" data-id="💬 Chat WA" data-en="💬 Chat WA">💬 Chat WA</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-chip"><span class="chip-dot"></span> <span data-id="Tersedia & Siap Mengerjakan" data-en="Available & Ready to Work">Tersedia & Siap Mengerjakan</span></div>
+    <h1>Website <span class="stroke" data-id="Bisnis" data-en="Your">Bisnis</span><br><span data-id="Anda Lebih" data-en="Business">Anda Lebih</span><br><span class="orange" data-id="Profesional." data-en="More Professional.">Profesional.</span></h1>
+    <p class="hero-sub">
+      <span data-id="Halo! Saya" data-en="Hi! I'm">Halo! Saya</span> <strong>Darsamsyah</strong>, <span data-id="jasa pembuatan website profesional di Jakarta. Masih baru di dunia web, tapi penuh semangat untuk membantu bisnis Anda tampil keren di internet —" data-en="a professional website maker based in Jakarta. New to the web world but eager to help your business shine online —">jasa pembuatan website profesional di Jakarta. Masih baru di dunia web, tapi penuh semangat untuk membantu bisnis Anda tampil keren di internet —</span> <strong data-id="harga spesial, hasil maksimal!" data-en="special price, maximum results!">harga spesial, hasil maksimal!</strong>
+    </p>
+    <div class="hero-btns">
+      <a href="#layanan" class="btn-main" data-id="🚀 Lihat Paket Harga" data-en="🚀 See Pricing">🚀 Lihat Paket Harga</a>
+      <a href="https://wa.me/6282221872862?text=Halo%20Darsamsyah" class="btn-sec" data-id="💬 WhatsApp Saya" data-en="💬 WhatsApp Me">💬 WhatsApp Saya</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-avatars"><span>👨</span><span>👩</span><span>🧑</span></div>
+      <div class="trust-text">
+        <strong data-id="Baru Mulai, Harga Spesial!" data-en="Just Starting, Special Price!">Baru Mulai, Harga Spesial!</strong>
+        <span data-id="konsultasi gratis, tanpa biaya tersembunyi" data-en="free consultation, no hidden fees">konsultasi gratis, tanpa biaya tersembunyi</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="card-top">
+        <div class="card-avatar">👨‍💻</div>
+        <div>
+          <div class="card-name">Darsamsyah</div>
+          <div class="card-role" data-id="Web Designer · Jakarta Barat" data-en="Web Designer · West Jakarta">Web Designer · Jakarta Barat</div>
+        </div>
+      </div>
+      <div class="card-stats">
+        <div class="stat"><span class="stat-num">🆕</span><div class="stat-lbl" data-id="Baru Mulai" data-en="Just Started">Baru Mulai</div></div>
+        <div class="stat"><span class="stat-num">💯</span><div class="stat-lbl" data-id="Dedikasi" data-en="Dedicated">Dedikasi</div></div>
+        <div class="stat"><span class="stat-num">⚡</span><div class="stat-lbl" data-id="Fast Respon" data-en="Fast Response">Fast Respon</div></div>
+      </div>
+      <ul class="card-services">
+        <li><span class="svc-icon">🏠</span> <span data-id="Landing Page & Company Profile" data-en="Landing Page & Company Profile">Landing Page & Company Profile</span></li>
+        <li><span class="svc-icon">🛒</span> <span data-id="Toko Online & E-Commerce" data-en="Online Store & E-Commerce">Toko Online & E-Commerce</span></li>
+        <li><span class="svc-icon">🍽️</span> <span data-id="Website Restoran & UMKM" data-en="Restaurant & SME Website">Website Restoran & UMKM</span></li>
+        <li><span class="svc-icon">✏️</span> <span data-id="Revisi & Redesign Website" data-en="Website Revision & Redesign">Revisi & Redesign Website</span></li>
+      </ul>
+      <a href="https://wa.me/6282221872862?text=Halo%20Darsamsyah,%20saya%20mau%20tanya%20soal%20jasa%20website" class="card-wa" data-id="💬 Chat WhatsApp Sekarang" data-en="💬 Chat WhatsApp Now">
+        💬 Chat WhatsApp Sekarang
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section class="section services-bg" id="layanan">
+  <div class="section-inner">
+    <div class="tag" data-id="Paket Harga" data-en="Pricing">Paket Harga</div>
+    <h2 data-id="Pilih Paket <em>Sesuai</em> Kebutuhan" data-en="Choose a <em>Package</em> That Fits">Pilih Paket <em>Sesuai</em> Kebutuhan</h2>
+    <p class="section-sub" data-id="Semua paket sudah termasuk desain, pengerjaan, dan revisi. Harga transparan, tidak ada biaya tersembunyi." data-en="All packages include design, development, and revisions. Transparent pricing, no hidden fees.">Semua paket sudah termasuk desain, pengerjaan, dan revisi. Harga transparan, tidak ada biaya tersembunyi.</p>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-emoji">⚡</div>
+        <h3 data-id="Landing Page" data-en="Landing Page">Landing Page</h3>
+        <p data-id="Website 1 halaman yang menarik untuk promosi produk atau profil bisnis Anda secara online." data-en="A clean one-page website to promote your product or business profile online.">Website 1 halaman yang menarik untuk promosi produk atau profil bisnis Anda secara online.</p>
+        <div class="svc-price">Rp 500rb <span data-id="/ proyek" data-en="/ project">/ proyek</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-emoji">🏢</div>
+        <h3 data-id="Company Profile" data-en="Company Profile">Company Profile</h3>
+        <p data-id="Website multi-halaman lengkap dengan profil perusahaan, layanan, tim, dan kontak." data-en="Multi-page website with company profile, services, team, and contact sections.">Website multi-halaman lengkap dengan profil perusahaan, layanan, tim, dan kontak.</p>
+        <div class="svc-price">Rp 1,5jt <span data-id="/ proyek" data-en="/ project">/ proyek</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-emoji">🍽️</div>
+        <h3 data-id="Website Restoran/UMKM" data-en="Restaurant/SME Website">Website Restoran/UMKM</h3>
+        <p data-id="Website khusus untuk usaha kuliner & UMKM lengkap dengan menu, galeri, dan form order." data-en="Dedicated website for food businesses and SMEs with menu, gallery, and order form.">Website khusus untuk usaha kuliner & UMKM lengkap dengan menu, galeri, dan form order.</p>
+        <div class="svc-price">Rp 1jt <span data-id="/ proyek" data-en="/ project">/ proyek</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-emoji">🛒</div>
+        <h3 data-id="Toko Online" data-en="Online Store">Toko Online</h3>
+        <p data-id="Website jualan online dengan katalog produk, keranjang, dan integrasi payment gateway." data-en="E-commerce website with product catalog, cart, and payment gateway integration.">Website jualan online dengan katalog produk, keranjang, dan integrasi payment gateway.</p>
+        <div class="svc-price">Rp 3jt <span data-id="/ proyek" data-en="/ project">/ proyek</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-emoji">✏️</div>
+        <h3 data-id="Revisi & Redesign" data-en="Revision & Redesign">Revisi & Redesign</h3>
+        <p data-id="Website lama tampil membosankan? Saya bantu perbarui tampilan jadi lebih modern dan segar." data-en="Old website looking outdated? I'll refresh the design to look modern and appealing.">Website lama tampil membosankan? Saya bantu perbarui tampilan jadi lebih modern dan segar.</p>
+        <div class="svc-price">Rp 300rb <span data-id="/ proyek" data-en="/ project">/ proyek</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-emoji">🎁</div>
+        <h3 data-id="Paket Custom" data-en="Custom Package">Paket Custom</h3>
+        <p data-id="Punya kebutuhan khusus? Hubungi saya untuk diskusi dan penawaran terbaik." data-en="Have specific requirements? Contact me for a custom quote and discussion.">Punya kebutuhan khusus? Hubungi saya untuk diskusi dan penawaran terbaik.</p>
+        <div class="svc-price"><span data-id="Nego / hubungi kami" data-en="Negotiable / contact me">Nego / hubungi kami</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROSES -->
+<section class="section" id="proses">
+  <div class="section-inner">
+    <div class="tag" data-id="Cara Kerja" data-en="How It Works">Cara Kerja</div>
+    <h2><span data-id="Proses" data-en="Simple &">Proses</span> <em data-id="Mudah" data-en="Easy">Mudah</em> <span data-id="& Cepat" data-en="Process">&amp; Cepat</span></h2>
+    <p class="section-sub" data-id="Dari konsultasi hingga website jadi, prosesnya simpel dan transparan." data-en="From consultation to launch, the process is simple and transparent.">Dari konsultasi hingga website jadi, prosesnya simpel dan transparan.</p>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h4 data-id="💬 Konsultasi" data-en="💬 Consultation">💬 Konsultasi</h4>
+        <p data-id="Chat WhatsApp, ceritakan kebutuhan dan referensi website Anda" data-en="Chat via WhatsApp, tell me your needs and website references">Chat WhatsApp, ceritakan kebutuhan dan referensi website Anda</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h4 data-id="📋 Penawaran" data-en="📋 Proposal">📋 Penawaran</h4>
+        <p data-id="Saya kirimkan detail harga, estimasi waktu, dan contoh desain" data-en="I'll send you pricing details, time estimates, and design samples">Saya kirimkan detail harga, estimasi waktu, dan contoh desain</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h4 data-id="🎨 Pengerjaan" data-en="🎨 Development">🎨 Pengerjaan</h4>
+        <p data-id="Proses desain & development dengan update berkala ke Anda" data-en="Design & development with regular updates to you">Proses desain & development dengan update berkala ke Anda</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <h4 data-id="🚀 Selesai!" data-en="🚀 Done!">🚀 Selesai!</h4>
+        <p data-id="Website jadi, revisi gratis, dan siap digunakan untuk bisnis Anda" data-en="Website ready, free revisions, and live for your business">Website jadi, revisi gratis, dan siap digunakan untuk bisnis Anda</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO - STARTER -->
+<section class="section portfolio-bg" id="portfolio">
+  <div class="section-inner">
+    <div class="tag" data-id="Portfolio Saya" data-en="My Portfolio">Portfolio Saya</div>
+    <h2><span data-id="Baru Mulai," data-en="Just">Baru Mulai,</span> <em data-id="Harga Spesial!" data-en="Starting Fresh,">Harga Spesial!</em></h2>
+    <p class="section-sub" data-id="Saya masih baru di dunia web design — dan itu justru keuntungan Anda! Saya tawarkan harga spesial dengan hasil yang tidak kalah keren." data-en="I'm new to web design — and that's actually your advantage! I offer special pricing with results that look just as great.">Saya masih baru di dunia web design — dan itu justru keuntungan Anda! Saya tawarkan harga spesial dengan hasil yang tidak kalah keren.</p>
+    <div class="new-banner reveal">
+      <div class="emoji">🌱</div>
+      <h3 data-id="Sedang Membangun Portfolio" data-en="Building My Portfolio">Sedang Membangun Portfolio</h3>
+      <p data-id="Karena saya baru memulai, saya menawarkan harga lebih terjangkau untuk klien pertama saya. Anda dapat website berkualitas, saya dapat pengalaman dan testimoni. Win-win!" data-en="Because I'm just starting out, I offer more affordable prices for my first clients. You get a quality website, I get experience and testimonials. Win-win!">Karena saya baru memulai, saya menawarkan harga lebih terjangkau untuk klien pertama saya. Anda dapat website berkualitas, saya dapat pengalaman dan testimoni. Win-win!</p>
+      <span class="new-badge" data-id="🎉 Harga Spesial untuk Klien Pertama!" data-en="🎉 Special Price for First Clients!">🎉 Harga Spesial untuk Klien Pertama!</span>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-card reveal">
+        <div class="offer-icon">💡</div>
+        <h4 data-id="Ide Segar" data-en="Fresh Ideas">Ide Segar</h4>
+        <p data-id="Saya membawa perspektif baru dan desain terkini yang tidak tertinggal zaman." data-en="I bring a fresh perspective and up-to-date designs that don't look outdated.">Saya membawa perspektif baru dan desain terkini yang tidak tertinggal zaman.</p>
+        <span class="offer-tag" data-id="Keunggulan" data-en="Advantage">Keunggulan</span>
+      </div>
+      <div class="offer-card reveal">
+        <div class="offer-icon">💰</div>
+        <h4 data-id="Harga Lebih Hemat" data-en="More Affordable">Harga Lebih Hemat</h4>
+        <p data-id="Dibanding developer berpengalaman, harga saya jauh lebih ramah di kantong untuk kualitas yang setara." data-en="Compared to experienced developers, my prices are much more budget-friendly for comparable quality.">Dibanding developer berpengalaman, harga saya jauh lebih ramah di kantong untuk kualitas yang setara.</p>
+        <span class="offer-tag" data-id="Keunggulan" data-en="Advantage">Keunggulan</span>
+      </div>
+      <div class="offer-card reveal">
+        <div class="offer-icon">🤝</div>
+        <h4 data-id="Komunikasi Aktif" data-en="Active Communication">Komunikasi Aktif</h4>
+        <p data-id="Saya akan selalu update progress dan terbuka untuk masukan Anda di setiap tahap pengerjaan." data-en="I'll always update progress and be open to your input at every stage of the work.">Saya akan selalu update progress dan terbuka untuk masukan Anda di setiap tahap pengerjaan.</p>
+        <span class="offer-tag" data-id="Keunggulan" data-en="Advantage">Keunggulan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" id="kontak">
+  <div class="section-inner">
+    <div class="cta-wrap reveal">
+      <h2 data-id="Tertarik? Yuk Ngobrol Dulu! 😊" data-en="Interested? Let's Talk First! 😊">Tertarik? Yuk Ngobrol Dulu! 😊</h2>
+      <p data-id="Konsultasi gratis, tidak ada kewajiban. Ceritakan kebutuhan Anda dan saya siapkan penawaran terbaik hari ini! Nomor WA saya: 082221872862" data-en="Free consultation, no obligation. Tell me your needs and I'll prepare the best offer today! My WA number: 082221872862">Konsultasi gratis, tidak ada kewajiban. Ceritakan kebutuhan Anda dan saya siapkan penawaran terbaik hari ini! Nomor WA saya: 082221872862</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/6282221872862?text=Halo%20Darsamsyah,%20saya%20mau%20konsultasi%20buat%20website" class="btn-wa" data-id="💬 Chat WhatsApp — 082221872862" data-en="💬 WhatsApp Chat — 082221872862">💬 Chat WhatsApp — 082221872862</a>
+        <a href="tel:+6282221872862" class="btn-wa-ghost" data-id="📞 Telepon Langsung" data-en="📞 Call Directly">📞 Telepon Langsung</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Dars<span>.</span>web</div>
+  <div class="foot-copy">© 2026 Darsamsyah · Jelambar, Jakarta Barat · 082221872862</div>
+  <div class="foot-links">
+    <a href="#layanan" data-id="Layanan" data-en="Services">Layanan</a>
+    <a href="#portfolio" data-id="Portfolio" data-en="Portfolio">Portfolio</a>
+    <a href="#kontak" data-id="Kontak" data-en="Contact">Kontak</a>
+  </div>
+</footer>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+
+// Scroll reveal
+const io=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('on'),i*100);
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Nav shadow
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.boxShadow=
+    window.scrollY>40?'0 4px 30px rgba(0,0,0,0.08)':'none';
+});
+
+// Language toggle
+let currentLang='id';
+function setLang(lang){
+  currentLang=lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active', b.textContent.includes(lang.toUpperCase()));
+  });
+  document.querySelectorAll('[data-id][data-en]').forEach(el=>{
+    const val = lang==='id' ? el.dataset.id : el.dataset.en;
+    if(val) el.innerHTML=val;
+  });
+  document.documentElement.lang=lang;
+}
+</script>
+</body>
+</html>
